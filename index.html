@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Valentin Caro | Quant Projects</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="banner">
+    <div class="container">
+      <h1>Valentin Caro — Quant Projects</h1>
+      <h2>Hands-on projects in pricing, forecasting and market data analysis</h2>
+      <a href="https://github.com/Valentin-caro" class="btn-blue" target="_blank" rel="noopener noreferrer">
+        View my GitHub
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cards-row">
+
+      <!-- LEFT COLUMN -->
+      <div class="left-column">
+        <section class="ticker-section">
+          <h3 class="section-title">Stock Forecasting — GBM Monte Carlo & LSTM</h3>
+          <p class="section-subtitle">
+            Enter up to five US tickers to run forecasts in the Streamlit app.
+          </p>
+
+          <form id="tickerForm" class="ticker-form" onsubmit="launchForecast(); return false;">
+            <div class="form-grid">
+              <input id="t1" class="input-ticker" type="text" placeholder="AAPL"  value="AAPL" autocomplete="off">
+              <input id="t2" class="input-ticker" type="text" placeholder="MSFT"  value="MSFT" autocomplete="off">
+              <input id="t3" class="input-ticker" type="text" placeholder="NVDA"  value="NVDA" autocomplete="off">
+              <input id="t4" class="input-ticker" type="text" placeholder="GOOGL" value="GOOGL" autocomplete="off">
+              <input id="t5" class="input-ticker" type="text" placeholder="AMZN"  value="AMZN" autocomplete="off">
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-forecast">Run forecasts</button>
+              <small class="helper">US tickers only • Max 5 • Example: AAPL, MSFT</small>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-column">
+
+        <div class="card small-card">
+          <img src="images/python.jpg" alt="Python code" class="card-img">
+          <a class="btn1" href="https://gist.github.com/Valentin-caro/504df3e2c20323d3d2f083d7b89f41a3" target="_blank" rel="noopener noreferrer">
+            Pricing model (code)
+          </a>
+        </div>
+
+        <div class="card small-card">
+          <img src="images/notes.jpg" alt="Project notes" class="card-img">
+          <a class="btn2" href="https://gist.github.com/Valentin-caro/ca3afa0a14a098b26b67180b9e351d48" target="_blank" rel="noopener noreferrer">
+            Explanations (method & results)
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function launchForecast() {
+      const ids = ["t1", "t2", "t3", "t4", "t5"];
+      const tickers = ids
+        .map(id => document.getElementById(id).value.trim().toUpperCase())
+        .filter(v => v && /^[A-Z0-9.-]{1,10}$/.test(v));
+
+      if (!tickers.length) {
+        alert("Please enter at least one valid US ticker (e.g., AAPL).");
+        return;
+      }
+
+      // Streamlit app base URL
+      const base = "https://quant-forecasts-dtdinusvymtahn2a9qjpsr.streamlit.app/";
+      const url = base + "?tickers=" + encodeURIComponent(tickers.join(",")) + "&autorun=1";
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+
+</body>
+</html>
+
